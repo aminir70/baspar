@@ -38,7 +38,7 @@ class Baspar_Products extends Baspar_Widget_Base {
 	 * @return string
 	 */
 	private function pager( $s ) {
-		if ( 'yes' !== ( $s['enable_pagination'] ?? '' ) ) {
+		if ( 'yes' !== ( $s['enable_pagination'] ?? '' ) || 'manual' === ( $s['query_source'] ?? '' ) ) {
 			return '';
 		}
 		return ( isset( $s['pager'] ) && 'numbers' === $s['pager'] ) ? 'numbers' : 'more';
@@ -74,6 +74,36 @@ class Baspar_Products extends Baspar_Widget_Base {
 		return $opts;
 	}
 
+	/**
+	 * Products for the manual picker (editor only, so a page view never
+	 * loads the whole catalogue). Label: title and SKU.
+	 *
+	 * @return array<int,string>
+	 */
+	private function product_options() {
+		$opts = array();
+		if ( ! is_admin() || ! post_type_exists( 'product' ) ) {
+			return $opts;
+		}
+		$ids = get_posts(
+			array(
+				'post_type'        => 'product',
+				'post_status'      => 'publish',
+				'posts_per_page'   => 1000,
+				'orderby'          => 'title',
+				'order'            => 'ASC',
+				'fields'           => 'ids',
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+			)
+		);
+		foreach ( $ids as $id ) {
+			$sku         = (string) get_post_meta( $id, '_sku', true );
+			$opts[ $id ] = get_the_title( $id ) . ( '' !== $sku ? ' — ' . $sku : '' );
+		}
+		return $opts;
+	}
+
 	protected function register_controls() {
 		$this->start_controls_section( 'query', array( 'label' => __( 'منبع محصولات', 'baspar-elements' ) ) );
 		$this->add_control(
@@ -85,8 +115,21 @@ class Baspar_Products extends Baspar_Widget_Base {
 				'options'     => array(
 					'custom'  => __( 'کوئری دلخواه (با تنظیمات این ویجت)', 'baspar-elements' ),
 					'current' => __( 'کوئری اصلی صفحه فعلی (پویا)', 'baspar-elements' ),
+					'manual'  => __( 'انتخاب دستی محصولات', 'baspar-elements' ),
 				),
 				'description' => __( 'اگر «کوئری اصلی صفحه فعلی» انتخاب شود، در آرشیو هر دسته، محصولات آن دسته خوانده می‌شود (مثل ووکامرس استاندارد).', 'baspar-elements' ),
+			)
+		);
+		$this->add_control(
+			'manual_products',
+			array(
+				'label'       => __( 'محصولات', 'baspar-elements' ),
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => $this->product_options(),
+				'label_block' => true,
+				'description' => __( 'نام یا کد محصول را تایپ کنید و انتخاب کنید. محصولات به همان ترتیب انتخاب نمایش داده می‌شوند.', 'baspar-elements' ),
+				'condition'   => array( 'query_source' => 'manual' ),
 			)
 		);
 		$this->add_control(
@@ -115,7 +158,7 @@ class Baspar_Products extends Baspar_Widget_Base {
 				'condition' => array( 'query_source' => 'custom' ),
 			)
 		);
-		$this->add_control( 'count', array( 'label' => __( 'تعداد در هر صفحه', 'baspar-elements' ), 'type' => Controls_Manager::NUMBER, 'default' => 6 ) );
+		$this->add_control( 'count', array( 'label' => __( 'تعداد در هر صفحه', 'baspar-elements' ), 'type' => Controls_Manager::NUMBER, 'default' => 6, 'condition' => array( 'query_source!' => 'manual' ) ) );
 		$this->add_control(
 			'columns',
 			array(
@@ -134,6 +177,7 @@ class Baspar_Products extends Baspar_Widget_Base {
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => '',
+				'condition'    => array( 'query_source!' => 'manual' ),
 				'description'  => __( 'فعال کنید تا بقیه محصولات هم در دسترس باشند (دکمه «مشاهده بیشتر» یا شماره صفحه).', 'baspar-elements' ),
 			)
 		);
@@ -245,6 +289,25 @@ class Baspar_Products extends Baspar_Widget_Base {
 			}
 		}
 
+		// ---------- Manual mode: exactly the chosen products, in the chosen order ----------
+		if ( 'manual' === $s['query_source'] ) {
+			$ids = array_values( array_filter( array_unique( array_map( 'absint', (array) ( $s['manual_products'] ?? array() ) ) ) ) );
+			if ( ! $ids ) {
+				return new \WP_Query( array( 'post__in' => array( 0 ) ) );
+			}
+			return new \WP_Query(
+				array(
+					'post_type'           => 'product',
+					'post_status'         => 'publish',
+					'post__in'            => $ids,
+					'orderby'             => 'post__in',
+					'posts_per_page'      => count( $ids ),
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+				)
+			);
+		}
+
 		// ---------- Current query mode: inherit from the page's main query ----------
 		if ( 'current' === $s['query_source'] ) {
 			global $wp_query;
@@ -353,7 +416,10 @@ class Baspar_Products extends Baspar_Widget_Base {
 			return;
 		}
 		if ( ! $q->have_posts() ) {
-			echo '<div class="baspar-scope" style="padding:24px;text-align:center;color:#6B5E80">' . esc_html__( 'محصولی یافت نشد.', 'baspar-elements' ) . '</div>';
+			if ( 'manual' === $s['query_source'] && ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+				return; // Nothing picked yet: print nothing on the live page.
+			}
+			echo '<div class="baspar-scope" style="padding:24px;text-align:center;color:#6B5E80">' . esc_html( 'manual' === $s['query_source'] ? __( 'هنوز محصولی انتخاب نشده است.', 'baspar-elements' ) : __( 'محصولی یافت نشد.', 'baspar-elements' ) ) . '</div>';
 			return;
 		}
 		?>

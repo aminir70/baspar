@@ -712,7 +712,7 @@
 }
 .baspar-scope .brands-head{text-align:center;margin-bottom:28px;padding:0 var(--gutter);}
 .baspar-scope .brands-head .mono{font-size:11px;color:var(--brand);letter-spacing:.12em;display:block;margin-bottom:6px}
-.baspar-scope .brands-head h4{font-size:18px;color:var(--ink-2);font-weight:600}
+.baspar-scope .brands-head .brands-title{margin:0;font-size:18px;line-height:1.3;color:var(--ink-2);font-weight:600}
 .baspar-scope .brands-strip{overflow:hidden;mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);}
 .baspar-scope .brands-track{display:flex;gap:60px;
   animation:slide 30s linear infinite;
