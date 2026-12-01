@@ -179,6 +179,7 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 			'unit'  => $unit,
 			'vat'   => (float) $set['vat'],
 			'rest'  => esc_url_raw( rest_url( 'baspar/v1/prices/history' ) ),
+			'ping'  => esc_url_raw( rest_url( 'baspar/v1/prices/ping' ) ),
 			'wa'    => $contact['wa'],
 			'bale'  => $contact['bale'],
 			'tel'   => $contact['tel'],

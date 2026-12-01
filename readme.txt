@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, rtl, persian
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.12.0
+Stable tag: 1.12.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Requires Elementor. WooCommerce is required only for the product/category widget
    Templates → Saved Templates → Import Templates.
 
 == Changelog ==
+
+= 1.12.1 =
+* Fix: the automatic price check never ran on sites where WP-Cron is switched off (DISABLE_WP_CRON without a real cron job). The check, the history import and the cache purge now also start from visits: the price page sends a small background ping (at most every 3 hours per browser) and admin screens start it too. The work runs after the response is sent, at most once every 6 hours.
+* The price admin page shows the real next check and a note when WP-Cron is off.
 
 = 1.12.0 =
 * New: «نوار اسلایدر برندها» — choose the title's HTML tag (H2–H6, p, div). The default stays H4, so existing pages look and read the same.

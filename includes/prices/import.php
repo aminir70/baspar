@@ -481,6 +481,7 @@ function update_state( $data ) {
  */
 function check_latest() {
 	update_state( array( 'last_check' => current_time( 'mysql' ) ) );
+	set_next_due( time() + CHECK_GAP );
 	$s    = settings();
 	$page = fetch( $s['archive_url'], '/news/' );
 	if ( is_wp_error( $page ) ) {

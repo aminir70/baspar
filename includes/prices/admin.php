@@ -151,7 +151,10 @@ function render_admin() {
 	$latest = $weeks ? $weeks[0] : null;
 	$notice = get_transient( 'baspar_prices_notice_' . get_current_user_id() );
 	delete_transient( 'baspar_prices_notice_' . get_current_user_id() );
-	$next   = wp_next_scheduled( 'baspar_prices_check' );
+	$next   = (int) get_option( NEXT_DUE, 0 );
+	$next   = $next ? max( $next, time() ) : time(); // Overdue = at the next visit.
+	$cron   = wp_next_scheduled( 'baspar_prices_check' );
+	$stale  = cron_disabled() || ( $cron && $cron < time() - HOUR_IN_SECONDS );
 	$queue  = isset( $st['queue'] ) ? count( (array) $st['queue'] ) : 0;
 	$form   = static function ( $do, $inner, $multipart = false ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"' . ( $multipart ? ' enctype="multipart/form-data"' : '' ) . '>';
@@ -184,7 +187,7 @@ function render_admin() {
 					<dt><?php esc_html_e( 'آخرین هفته', 'baspar-elements' ); ?></dt><dd><?php echo $latest ? esc_html( jdate( $latest->published_at ) . ' — ' . $latest->row_count . ' گرید' ) : '—'; ?></dd>
 					<dt><?php esc_html_e( 'هفته‌های ذخیره‌شده', 'baspar-elements' ); ?></dt><dd><?php echo esc_html( count( $weeks ) ); ?></dd>
 					<dt><?php esc_html_e( 'آخرین بررسی', 'baspar-elements' ); ?></dt><dd><?php echo esc_html( ( $st['last_check'] ?? '—' ) . ( ! empty( $st['last_via'] ) ? ' (' . ( 'reader' === $st['last_via'] ? 'از طریق سرویس واسط' : 'مستقیم' ) . ')' : '' ) ); ?></dd>
-					<dt><?php esc_html_e( 'بررسی خودکار بعدی', 'baspar-elements' ); ?></dt><dd><?php echo $next ? esc_html( get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $next ), 'Y-m-d H:i' ) ) : esc_html__( 'خاموش', 'baspar-elements' ); ?></dd>
+					<dt><?php esc_html_e( 'بررسی خودکار بعدی', 'baspar-elements' ); ?></dt><dd><?php echo $s['auto'] ? esc_html( get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $next ), 'Y-m-d H:i' ) ) . ( $next <= time() + 5 ? ' ' . esc_html__( '(با اولین بازدید)', 'baspar-elements' ) : '' ) : esc_html__( 'خاموش', 'baspar-elements' ); ?></dd>
 					<?php if ( $queue ) : ?><dt><?php esc_html_e( 'ورود سابقه', 'baspar-elements' ); ?></dt><dd><?php echo esc_html( sprintf( '%d از %d هفته باقی مانده', $queue, (int) ( $st['queue_total'] ?? $queue ) ) ); ?></dd><?php endif; ?>
 					<?php if ( ! empty( $st['last_error'] ) ) : ?><dt><?php esc_html_e( 'آخرین خطا', 'baspar-elements' ); ?></dt><dd class="bp-err"><?php echo esc_html( $st['last_error'] ); ?></dd><?php endif; ?>
 				</dl>
@@ -193,6 +196,7 @@ function render_admin() {
 					<?php $form( 'backfill', '<select name="weeks"><option value="13">۳ ماه</option><option value="26">۶ ماه</option><option value="52" selected>۱ سال</option><option value="104">۲ سال</option></select> <button class="button">' . esc_html__( 'ورود سابقه قیمت', 'baspar-elements' ) . '</button>' ); ?>
 				</div>
 				<p class="bp-hint"><?php esc_html_e( 'سابقه در پس‌زمینه و چند هفته در هر نوبت وارد می‌شود؛ برای دیدن پیشرفت صفحه را تازه کنید.', 'baspar-elements' ); ?></p>
+				<?php if ( $stale ) : ?><p class="bp-hint" style="color:#996800"><?php esc_html_e( 'کرون وردپرس روی این سایت خاموش یا متوقف است (DISABLE_WP_CRON). بررسی قیمت با بازدید صفحه‌ی قیمت‌ها یا ورود به پیشخوان انجام می‌شود. برای بقیه‌ی کارهای زمان‌بندی‌شده (کش، پیش‌بارگذاری، اسکن‌ها) یک کرون واقعی روی هاست بسازید: هر ۱۰ دقیقه آدرس /wp-cron.php?doing_wp_cron را فراخوانی کند.', 'baspar-elements' ); ?></p><?php endif; ?>
 				<?php if ( ! empty( $st['queue_errors'] ) ) : ?><details><summary><?php esc_html_e( 'خطاهای ورود سابقه', 'baspar-elements' ); ?></summary><ul><?php foreach ( (array) $st['queue_errors'] as $e ) : ?><li><?php echo esc_html( $e ); ?></li><?php endforeach; ?></ul></details><?php endif; ?>
 			</div>
 

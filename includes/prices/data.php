@@ -442,10 +442,26 @@ function purge_all_pages() {
 }
 
 /**
+ * Whether a site-wide cache purge is waiting for the end of the work in
+ * progress (set by flush_cache(), read by the runner).
+ *
+ * @param bool|null $set New value, or null to read.
+ * @return bool
+ */
+function purge_requested( $set = null ) {
+	static $v = false;
+	if ( null !== $set ) {
+		$v = (bool) $set;
+	}
+	return $v;
+}
+
+/**
  * Drop cached board data (after an import or a delete).
  */
 function flush_cache() {
 	static $queued = false;
+	purge_requested( true );
 	delete_transient( 'baspar_prices_board' );
 	delete_transient( 'baspar_prices_sparks' );
 	// The price page itself: immediately, not through WP-Cron (cron only

@@ -74,9 +74,29 @@
 		var tools = root.querySelector( '[data-prb-tools]' );
 		if ( tools ) { tools.hidden = false; }
 		this.initFab( tools );
+		this.ping();
 	}
 
 	PriceBoard.prototype = {
+		/* ---- tell the site a visitor is here, so it can look for a new
+		   week even when the page is cached and WP-Cron is switched off.
+		   At most once every 3 hours per browser; the server decides. ---- */
+		ping: function () {
+			var url = this.cfg.ping, key = 'bpr-ping';
+			if ( ! url ) { return; }
+			try {
+				var last = parseInt( localStorage.getItem( key ), 10 ) || 0;
+				if ( Date.now() - last < 3 * 3600 * 1000 ) { return; }
+				localStorage.setItem( key, String( Date.now() ) );
+			} catch ( e ) {}
+			var send = function () {
+				try {
+					if ( navigator.sendBeacon ) { navigator.sendBeacon( url ); } else { fetch( url, { method: 'POST', keepalive: true } ); }
+				} catch ( e ) {}
+			};
+			if ( window.requestIdleCallback ) { window.requestIdleCallback( send, { timeout: 4000 } ); } else { setTimeout( send, 2500 ); }
+		},
+
 		/* ---- state <-> URL hash (shareable filters) -------------------- */
 		readHash: function () {
 			var h = ( location.hash || '' ).replace( /^#/, '' );
