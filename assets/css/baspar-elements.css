@@ -3683,6 +3683,24 @@ a.sbn:hover{transform:translateY(-3px)}
 .elementor-widget-woocommerce-product-content .elementor-widget-container a,.elementor-widget-woocommerce-product-short-description .elementor-widget-container a{font-family:inherit;font-size:inherit;line-height:inherit}
 .elementor-widget-woocommerce-archive-description .elementor-widget-container,.elementor-widget-theme-post-content .elementor-widget-container,
 .elementor-widget-woocommerce-product-content .elementor-widget-container,.elementor-widget-woocommerce-product-short-description .elementor-widget-container{font-family:"Vazirmatn",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:2}
+/* Price page: two banners under the table (1.12.2) */
+.baspar-scope .prb-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0 8px}
+.baspar-scope .prb-ctas.is-single{grid-template-columns:minmax(0,1fr)}
+.baspar-scope .prb-cta{position:relative;display:flex;align-items:center;gap:16px;overflow:hidden;isolation:isolate;padding:22px 24px;border-radius:20px;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s}
+.baspar-scope .prb-cta.is-1{background:linear-gradient(150deg,var(--brand-2),var(--brand) 55%,var(--brand-dk));box-shadow:0 22px 44px -26px rgba(109,40,217,.75)}
+.baspar-scope .prb-cta.is-2{background:linear-gradient(150deg,#2B0E52,var(--brand-deep) 62%,#12031F);box-shadow:0 22px 44px -26px rgba(27,5,55,.8)}
+.baspar-scope .prb-cta::before{content:"";position:absolute;inset:-70px auto auto -50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);z-index:-1}
+.baspar-scope .prb-cta::after{content:"";position:absolute;inset:auto -60px -90px auto;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.14);z-index:-1}
+.baspar-scope a.prb-cta:hover{transform:translateY(-3px)}
+.baspar-scope .prb-cta-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);color:#fff}
+.baspar-scope .prb-cta-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.baspar-scope .prb-cta-t{font-size:18px;font-weight:900;line-height:1.5;color:#fff}
+.baspar-scope .prb-cta-x{font-size:13.5px;line-height:1.85;color:rgba(255,255,255,.85)}
+.baspar-scope .prb-cta-btn{flex:none;display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--brand-deep);font-size:13px;font-weight:800;white-space:nowrap;transition:gap .2s}
+.baspar-scope a.prb-cta:hover .prb-cta-btn{gap:10px}
+@media (max-width:900px){.baspar-scope .prb-ctas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.baspar-scope .prb-cta{flex-wrap:wrap;padding:20px}.baspar-scope .prb-cta-body{flex-basis:calc(100% - 70px)}.baspar-scope .prb-cta-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.baspar-scope a.prb-cta:hover{transform:none}}
 /* Sidebar: petrochemical base prices banner (1.10.5) */
 .baspar-scope.spb-wrap{margin:0 0 22px}
 .baspar-scope .spb{position:relative;display:flex;flex-direction:column;gap:10px;overflow:hidden;isolation:isolate;padding:20px 20px 18px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(155deg,#3A1470,var(--brand-deep,#1B0537) 62%,#12031F);box-shadow:0 22px 44px -24px rgba(27,5,55,.8);transition:transform .25s,box-shadow .25s}

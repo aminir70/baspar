@@ -48,6 +48,21 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 		$this->add_control( 'note', array( 'label' => __( 'یادداشت زیر جدول', 'baspar-elements' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'default' => 'قیمت‌ها «قیمت پایه» عرضه در بورس کالا (ریال بر کیلوگرم، بدون ارزش افزوده و حمل) هستند و با قیمت فروش در بازار فرق دارند. برای قیمت روز، موجودی و ارسال با کارشناسان بسپارمارکت تماس بگیرید.' ) );
 		$this->end_controls_section();
 
+		$this->start_controls_section( 'ctas', array( 'label' => __( 'بنرهای زیر جدول', 'baspar-elements' ) ) );
+		$this->add_control( 'cta_show', array( 'label' => __( 'نمایش دو بنر', 'baspar-elements' ), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes' ) );
+		$ctas = array(
+			1 => array( 'خرید مواد اولیه شیمیایی', 'پلیمر، رزین، حلال و مواد افزودنی؛ استعلام قیمت روز و موجودی از کارشناسان بسپارمارکت.', 'مشاهده و استعلام قیمت', '/buy-chemical-raw-materials/' ),
+			2 => array( 'واردکننده مواد اولیه شیمیایی', 'واردات مستقیم مواد اولیه شیمیایی از تولیدکنندگان معتبر جهان با قیمت و زمان تحویل شفاف.', 'سفارش واردات', '/chemical-importer/' ),
+		);
+		foreach ( $ctas as $i => $d ) {
+			$this->add_control( 'cta' . $i . '_h', array( 'label' => sprintf( /* translators: %d: banner number */ __( 'بنر %d', 'baspar-elements' ), $i ), 'type' => Controls_Manager::HEADING, 'separator' => 'before', 'condition' => array( 'cta_show' => 'yes' ) ) );
+			$this->add_control( 'cta' . $i . '_title', array( 'label' => __( 'عنوان', 'baspar-elements' ), 'type' => Controls_Manager::TEXT, 'default' => $d[0], 'condition' => array( 'cta_show' => 'yes' ) ) );
+			$this->add_control( 'cta' . $i . '_text', array( 'label' => __( 'متن', 'baspar-elements' ), 'type' => Controls_Manager::TEXTAREA, 'rows' => 3, 'default' => $d[1], 'condition' => array( 'cta_show' => 'yes' ) ) );
+			$this->add_control( 'cta' . $i . '_btn', array( 'label' => __( 'متن دکمه', 'baspar-elements' ), 'type' => Controls_Manager::TEXT, 'default' => $d[2], 'condition' => array( 'cta_show' => 'yes' ) ) );
+			$this->add_control( 'cta' . $i . '_link', array( 'label' => __( 'لینک', 'baspar-elements' ), 'type' => Controls_Manager::URL, 'default' => array( 'url' => $d[3] ), 'condition' => array( 'cta_show' => 'yes' ) ) );
+		}
+		$this->end_controls_section();
+
 		$this->start_controls_section( 'seo', array( 'label' => __( 'متن سئو (پایین صفحه)', 'baspar-elements' ) ) );
 		$this->add_control( 'seo_show', array( 'label' => __( 'نمایش', 'baspar-elements' ), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes' ) );
 		$this->add_control( 'seo_text', array(
@@ -358,6 +373,30 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 					<?php if ( empty( $s['license_url']['url'] ) && ! empty( $s['terms_text'] ) ) : ?><p class="prb-terms" id="prb-terms"><b><?php esc_html_e( 'شرایط استفاده از داده‌ها:', 'baspar-elements' ); ?></b> <?php echo esc_html( $s['terms_text'] ); ?></p><?php endif; ?>
 					<?php if ( $set['attribution'] ) : ?><p class="prb-src"><?php echo esc_html( $set['attribution'] ); ?><?php if ( $w['url'] ) : ?> — <a href="<?php echo esc_url( $w['url'] ); ?>" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'خبر این هفته', 'baspar-elements' ); ?></a><?php endif; ?></p><?php endif; ?>
 				</footer>
+
+				<?php if ( 'no' !== ( $s['cta_show'] ?? 'yes' ) ) :
+					$cards = array();
+					foreach ( array( 1 => 'package', 2 => 'globe' ) as $i => $icon ) {
+						$url = $s[ 'cta' . $i . '_link' ]['url'] ?? '';
+						if ( '' !== trim( (string) ( $s[ 'cta' . $i . '_title' ] ?? '' ) ) && '' !== $url ) {
+							$cards[ $i ] = array( 'icon' => $icon, 'url' => $url, 'title' => $s[ 'cta' . $i . '_title' ], 'text' => $s[ 'cta' . $i . '_text' ] ?? '', 'btn' => $s[ 'cta' . $i . '_btn' ] ?? '' );
+						}
+					}
+					if ( $cards ) : ?>
+						<div class="prb-ctas<?php echo 1 === count( $cards ) ? ' is-single' : ''; ?>">
+							<?php foreach ( $cards as $i => $c ) : ?>
+								<a class="prb-cta is-<?php echo (int) $i; ?>" href="<?php echo esc_url( $c['url'] ); ?>">
+									<span class="prb-cta-ic" aria-hidden="true"><?php echo icon_svg( $c['icon'], 26 ); // phpcs:ignore ?></span>
+									<span class="prb-cta-body">
+										<strong class="prb-cta-t"><?php echo esc_html( $c['title'] ); ?></strong>
+										<?php if ( '' !== trim( (string) $c['text'] ) ) : ?><span class="prb-cta-x"><?php echo esc_html( $c['text'] ); ?></span><?php endif; ?>
+									</span>
+									<?php if ( '' !== trim( (string) $c['btn'] ) ) : ?><span class="prb-cta-btn"><?php echo esc_html( $c['btn'] ); ?><?php echo icon_svg( 'arrow', 16 ); // phpcs:ignore ?></span><?php endif; ?>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					<?php endif;
+				endif; ?>
 
 				<?php if ( 'yes' === ( $s['seo_show'] ?? '' ) && trim( wp_strip_all_tags( (string) $s['seo_text'] ) ) ) :
 					$collapse = 'yes' === ( $s['seo_collapse'] ?? '' );
