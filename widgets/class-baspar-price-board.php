@@ -268,6 +268,30 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 					</div>
 				<?php endif; ?>
 
+				<?php if ( 'no' !== ( $s['cta_show'] ?? 'yes' ) ) :
+					$cards = array();
+					foreach ( array( 1 => 'package', 2 => 'globe' ) as $i => $icon ) {
+						$url = $s[ 'cta' . $i . '_link' ]['url'] ?? '';
+						if ( '' !== trim( (string) ( $s[ 'cta' . $i . '_title' ] ?? '' ) ) && '' !== $url ) {
+							$cards[ $i ] = array( 'icon' => $icon, 'url' => $url, 'title' => $s[ 'cta' . $i . '_title' ], 'text' => $s[ 'cta' . $i . '_text' ] ?? '', 'btn' => $s[ 'cta' . $i . '_btn' ] ?? '' );
+						}
+					}
+					if ( $cards ) : ?>
+						<div class="prb-ctas<?php echo 1 === count( $cards ) ? ' is-single' : ''; ?>">
+							<?php foreach ( $cards as $i => $c ) : ?>
+								<a class="prb-cta is-<?php echo (int) $i; ?>" href="<?php echo esc_url( $c['url'] ); ?>">
+									<span class="prb-cta-ic" aria-hidden="true"><?php echo icon_svg( $c['icon'], 26 ); // phpcs:ignore ?></span>
+									<span class="prb-cta-body">
+										<strong class="prb-cta-t"><?php echo esc_html( $c['title'] ); ?></strong>
+										<?php if ( '' !== trim( (string) $c['text'] ) ) : ?><span class="prb-cta-x"><?php echo esc_html( $c['text'] ); ?></span><?php endif; ?>
+									</span>
+									<?php if ( '' !== trim( (string) $c['btn'] ) ) : ?><span class="prb-cta-btn"><?php echo esc_html( $c['btn'] ); ?><?php echo icon_svg( 'arrow', 16 ); // phpcs:ignore ?></span><?php endif; ?>
+								</a>
+							<?php endforeach; ?>
+						</div>
+					<?php endif;
+				endif; ?>
+
 				<?php if ( 'yes' === $s['show_tiles'] ) : ?>
 					<div class="prb-tiles" role="group" aria-label="<?php esc_attr_e( 'گروه‌های محصول', 'baspar-elements' ); ?>">
 						<?php foreach ( $b['groups'] as $g ) : ?>
@@ -373,30 +397,6 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 					<?php if ( empty( $s['license_url']['url'] ) && ! empty( $s['terms_text'] ) ) : ?><p class="prb-terms" id="prb-terms"><b><?php esc_html_e( 'شرایط استفاده از داده‌ها:', 'baspar-elements' ); ?></b> <?php echo esc_html( $s['terms_text'] ); ?></p><?php endif; ?>
 					<?php if ( $set['attribution'] ) : ?><p class="prb-src"><?php echo esc_html( $set['attribution'] ); ?><?php if ( $w['url'] ) : ?> — <a href="<?php echo esc_url( $w['url'] ); ?>" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'خبر این هفته', 'baspar-elements' ); ?></a><?php endif; ?></p><?php endif; ?>
 				</footer>
-
-				<?php if ( 'no' !== ( $s['cta_show'] ?? 'yes' ) ) :
-					$cards = array();
-					foreach ( array( 1 => 'package', 2 => 'globe' ) as $i => $icon ) {
-						$url = $s[ 'cta' . $i . '_link' ]['url'] ?? '';
-						if ( '' !== trim( (string) ( $s[ 'cta' . $i . '_title' ] ?? '' ) ) && '' !== $url ) {
-							$cards[ $i ] = array( 'icon' => $icon, 'url' => $url, 'title' => $s[ 'cta' . $i . '_title' ], 'text' => $s[ 'cta' . $i . '_text' ] ?? '', 'btn' => $s[ 'cta' . $i . '_btn' ] ?? '' );
-						}
-					}
-					if ( $cards ) : ?>
-						<div class="prb-ctas<?php echo 1 === count( $cards ) ? ' is-single' : ''; ?>">
-							<?php foreach ( $cards as $i => $c ) : ?>
-								<a class="prb-cta is-<?php echo (int) $i; ?>" href="<?php echo esc_url( $c['url'] ); ?>">
-									<span class="prb-cta-ic" aria-hidden="true"><?php echo icon_svg( $c['icon'], 26 ); // phpcs:ignore ?></span>
-									<span class="prb-cta-body">
-										<strong class="prb-cta-t"><?php echo esc_html( $c['title'] ); ?></strong>
-										<?php if ( '' !== trim( (string) $c['text'] ) ) : ?><span class="prb-cta-x"><?php echo esc_html( $c['text'] ); ?></span><?php endif; ?>
-									</span>
-									<?php if ( '' !== trim( (string) $c['btn'] ) ) : ?><span class="prb-cta-btn"><?php echo esc_html( $c['btn'] ); ?><?php echo icon_svg( 'arrow', 16 ); // phpcs:ignore ?></span><?php endif; ?>
-								</a>
-							<?php endforeach; ?>
-						</div>
-					<?php endif;
-				endif; ?>
 
 				<?php if ( 'yes' === ( $s['seo_show'] ?? '' ) && trim( wp_strip_all_tags( (string) $s['seo_text'] ) ) ) :
 					$collapse = 'yes' === ( $s['seo_collapse'] ?? '' );

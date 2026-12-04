@@ -3683,8 +3683,8 @@ a.sbn:hover{transform:translateY(-3px)}
 .elementor-widget-woocommerce-product-content .elementor-widget-container a,.elementor-widget-woocommerce-product-short-description .elementor-widget-container a{font-family:inherit;font-size:inherit;line-height:inherit}
 .elementor-widget-woocommerce-archive-description .elementor-widget-container,.elementor-widget-theme-post-content .elementor-widget-container,
 .elementor-widget-woocommerce-product-content .elementor-widget-container,.elementor-widget-woocommerce-product-short-description .elementor-widget-container{font-family:"Vazirmatn",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:2}
-/* Price page: two banners under the table (1.12.2) */
-.baspar-scope .prb-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:28px 0 8px}
+/* Price page: two banners under the three summary boxes (1.12.2) */
+.baspar-scope .prb-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 22px}
 .baspar-scope .prb-ctas.is-single{grid-template-columns:minmax(0,1fr)}
 .baspar-scope .prb-cta{position:relative;display:flex;align-items:center;gap:16px;overflow:hidden;isolation:isolate;padding:22px 24px;border-radius:20px;text-decoration:none;color:#fff;transition:transform .25s,box-shadow .25s}
 .baspar-scope .prb-cta.is-1{background:linear-gradient(150deg,var(--brand-2),var(--brand) 55%,var(--brand-dk));box-shadow:0 22px 44px -26px rgba(109,40,217,.75)}

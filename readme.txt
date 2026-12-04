@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, rtl, persian
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.12.2
+Stable tag: 1.12.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,9 @@ Requires Elementor. WooCommerce is required only for the product/category widget
    Templates → Saved Templates → Import Templates.
 
 == Changelog ==
+
+= 1.12.3 =
+* Change: the two price-page banners (buy / importer) now sit right under the three summary boxes (average change, biggest rise, biggest fall) instead of under the table, so they are seen without scrolling.
 
 = 1.12.2 =
 * New: the price page widget shows two banners under the table — «خرید مواد اولیه شیمیایی» (/buy-chemical-raw-materials/) and «واردکننده مواد اولیه شیمیایی» (/chemical-importer/). Title, text, button and link of each are editable in the new «بنرهای زیر جدول» section, and the banners can be switched off.
