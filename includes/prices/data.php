@@ -100,7 +100,7 @@ function settings() {
 			'auto'        => 1,          // Daily check for a new announcement.
 			'reader'      => 1,          // Fall back to the r.jina.ai reader when the direct request fails.
 			'archive_url' => 'https://wikiplast.ir/archive-news/88/1',
-			'attribution' => 'منبع: مدیریت توسعه صنایع پایین‌دستی پتروشیمی (قیمت پایه بورس کالا)، به نقل از ویکی‌پلاست',
+			'attribution' => 'منبع: مدیریت توسعه صنایع پایین‌دستی پتروشیمی (قیمت پایه بورس کالا)',
 			'whatsapp'    => '',         // Price inquiry number; empty = default sales experts.
 			'vat'         => 10,         // VAT % for the calculator.
 			'sidebar'     => 1,          // Banner in the sidebars of posts and products.

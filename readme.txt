@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, rtl, persian
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.12.3
+Stable tag: 1.12.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Requires Elementor. WooCommerce is required only for the product/category widget
    Templates → Saved Templates → Import Templates.
 
 == Changelog ==
+
+= 1.12.4 =
+* Price page: new default text under the table (H2/H3 sections, polymer list with links, 11 FAQs), filled from each week's data; the «biggest increase» sentence shows only when a group rose. FAQPage structured data is built from the same text. The text lives in includes/prices/seo-default.php; a text saved in the widget still overrides it.
+* Price page: no source addresses in public output — the «فایل رسمی (PDF)» chip, the «خبر این هفته» link, isBasedOn/distribution in the Dataset data, and url/pdf/source in the page JSON and /wp-json/baspar/v1/prices are gone. The default source line no longer says «به نقل از ویکی‌پلاست». Import, database and admin are unchanged.
 
 = 1.12.3 =
 * Change: the two price-page banners (buy / importer) now sit right under the three summary boxes (average change, biggest rise, biggest fall) instead of under the table, so they are seen without scrolling.

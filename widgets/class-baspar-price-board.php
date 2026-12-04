@@ -68,17 +68,8 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 		$this->add_control( 'seo_text', array(
 			'label'       => __( 'متن', 'baspar-elements' ),
 			'type'        => Controls_Manager::WYSIWYG,
-			'default'     => '<h2>قیمت پایه محصولات پتروشیمی امروز</h2>
-<p>قیمت پایه محصولات پتروشیمی امروز ({date}) با دلار {dollar} تومان اعلام شد و تا {valid} معتبر است. در این صفحه قیمت پایه {count} گرید از {groups} گروه محصول پلیمری، از پلی‌اتیلن سبک و سنگین و پلی‌پروپیلن تا پی‌وی‌سی، پلی‌استایرن، PET، ABS و SBR، را در یک جدول قابل جستجو همراه با تغییرات هفته و نمودار سابقه قیمت می‌بینید.</p>
-<h3>قیمت پایه محصولات پتروشیمی در بورس کالا چیست؟</h3>
-<p>قیمت پایه، نقطه شروع عرضه هر محصول در تالار محصولات پتروشیمی بورس کالای ایران است و رقابت خریداران از همین عدد آغاز می‌شود. قیمت پایه محصولات پتروشیمی در بورس کالا هر هفته از سوی مدیریت توسعه صنایع پایین‌دستی پتروشیمی، بر پایه قیمت‌های جهانی و نرخ دلار حواله مرکز مبادله محاسبه و اعلام می‌شود؛ به همین دلیل قیمت معامله در بورس و قیمت فروش در بازار آزاد معمولاً با قیمت پایه فرق دارد.</p>
-<h3>افزایش قیمت پایه محصولات پتروشیمی در این هفته</h3>
-<p>در اعلام قیمت پایه محصولات پتروشیمی این هفته، میانگین تغییر قیمت گریدها {avg} بود؛ {up} گرید افزایش و {down} گرید کاهش قیمت داشتند. بیشترین افزایش میانگین به گروه «{top_group}» با {top_group_pct} رسید. با گزینه‌های «افزایشی» و «کاهشی» و مرتب‌سازی بر اساس «بیشترین افزایش»، گریدهایی را که بیشترین تغییر را داشته‌اند جدا کنید.</p>
-<h3>قیمت های پایه محصولات پتروشیمی را چطور بخوانیم؟</h3>
-<p>قیمت های پایه محصولات پتروشیمی به ریال بر کیلوگرم اعلام می‌شوند؛ در این جدول می‌توانید واحد را به تومان بر کیلوگرم، میلیون تومان بر تن یا دلار بر تن تغییر دهید. با زدن روی نام هر گرید، نمودار تغییر قیمت در ۳، ۶ و ۱۲ ماه گذشته و ماشین‌حساب خرید را می‌بینید و با دکمه مقایسه، تا چهار گرید را کنار هم بررسی می‌کنید.</p>
-<h3>خرید مواد اولیه پلیمری از بسپارمارکت</h3>
-<p>هر هفته به محض اینکه قیمت پایه محصولات پتروشیمی اعلام شد، جدول این صفحه به‌روز می‌شود. برای قیمت روز بازار، موجودی و ارسال مواد اولیه پلیمری و شیمیایی به سراسر ایران، از دکمه استعلام قیمت کنار هر گرید استفاده کنید یا راهنمای <a href="/buy-chemical-raw-materials/">خرید مواد اولیه شیمیایی</a> را ببینید.</p>',
-			'description' => __( 'هر هفته خودکار پر می‌شود: {date} تاریخ، {valid} معتبر تا، {dollar} دلار (تومان)، {count} تعداد گرید، {groups} تعداد گروه، {avg} میانگین تغییر، {up} / {down} تعداد افزایشی / کاهشی، {top_group} و {top_group_pct} گروه با بیشترین افزایش.', 'baspar-elements' ),
+			'default'     => include BASPAR_ELEMENTS_PATH . 'includes/prices/seo-default.php',
+			'description' => __( 'هر هفته خودکار پر می‌شود: {date} تاریخ، {valid} معتبر تا، {dollar} دلار (تومان)، {count} تعداد گرید، {groups} تعداد گروه، {avg} میانگین تغییر، {up} / {down} تعداد افزایشی / کاهشی، {top_group} و {top_group_pct} گروه با بیشترین افزایش. متن بین {if_top_up} و {/if_top_up} فقط وقتی نمایش داده می‌شود که دست‌کم یک گروه افزایش داشته باشد. تیترهای H3 بعد از H2 «سؤالات متداول» داده‌ی ساختاریافته‌ی FAQPage می‌شوند.', 'baspar-elements' ),
 		) );
 		$this->add_control( 'seo_collapse', array( 'label' => __( 'نمایش خلاصه با دکمه «ادامه مطلب»', 'baspar-elements' ), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes' ) );
 		$this->add_control( 'license_url', array(
@@ -125,7 +116,10 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 			'{top_group}'     => $top ? $top['name'] : '—',
 			'{top_group_pct}' => $top ? $pct( $top['avg'] ) : '—',
 		);
-		return wp_kses_post( strtr( (string) $html, array_map( 'esc_html', $map ) ) );
+		// «Biggest increase» sentence only when at least one group rose.
+		$rose = $top && null !== $top['avg'] && $top['avg'] > 0;
+		$html = preg_replace( '#\{if_top_up\}(.*?)\{/if_top_up\}#s', $rose ? '$1' : '', (string) $html );
+		return wp_kses_post( strtr( $html, array_map( 'esc_html', $map ) ) );
 	}
 
 	/**
@@ -166,7 +160,7 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 			return;
 		}
 		$week_id = isset( $_GET['pweek'] ) ? absint( $_GET['pweek'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$b       = Prices\board( $week_id );
+		$b       = Prices\public_board( Prices\board( $week_id ) );
 		if ( ! $b ) {
 			if ( $this->is_editor() || current_user_can( 'manage_options' ) ) {
 				echo '<div class="baspar-scope"><div class="prb-empty">' . esc_html__( 'هنوز قیمتی وارد نشده است. از «بسپار ← قیمت‌های پایه» به‌روزرسانی کنید.', 'baspar-elements' ) . '</div></div>';
@@ -219,7 +213,6 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 							<li><?php echo icon_svg( 'clock', 15 ); // phpcs:ignore ?><span><?php esc_html_e( 'هفته', 'baspar-elements' ); ?> <b><?php echo esc_html( $w['date'] ); ?></b></span></li>
 							<?php if ( $w['valid_until'] ) : ?><li><?php echo icon_svg( 'check', 15 ); // phpcs:ignore ?><span><?php esc_html_e( 'معتبر تا', 'baspar-elements' ); ?> <b><?php echo esc_html( $w['valid_until'] ); ?></b></span></li><?php endif; ?>
 							<li><?php echo icon_svg( 'layers', 15 ); // phpcs:ignore ?><span><b><?php echo esc_html( fa_num( $w['count'] ) ); ?></b> <?php esc_html_e( 'گرید', 'baspar-elements' ); ?></span></li>
-							<?php if ( $w['pdf'] ) : ?><li><a href="<?php echo esc_url( $w['pdf'] ); ?>" target="_blank" rel="noopener nofollow"><?php echo icon_svg( 'doc', 15 ); // phpcs:ignore ?><span><?php esc_html_e( 'فایل رسمی (PDF)', 'baspar-elements' ); ?></span></a></li><?php endif; ?>
 						</ul>
 					</div>
 					<?php if ( $dollar_t ) : ?>
@@ -395,18 +388,20 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 				<footer class="prb-foot">
 					<?php if ( $s['note'] ) : ?><p class="prb-note"><?php echo icon_svg( 'info', 16 ); // phpcs:ignore ?><span><?php echo esc_html( $s['note'] ); ?></span></p><?php endif; ?>
 					<?php if ( empty( $s['license_url']['url'] ) && ! empty( $s['terms_text'] ) ) : ?><p class="prb-terms" id="prb-terms"><b><?php esc_html_e( 'شرایط استفاده از داده‌ها:', 'baspar-elements' ); ?></b> <?php echo esc_html( $s['terms_text'] ); ?></p><?php endif; ?>
-					<?php if ( $set['attribution'] ) : ?><p class="prb-src"><?php echo esc_html( $set['attribution'] ); ?><?php if ( $w['url'] ) : ?> — <a href="<?php echo esc_url( $w['url'] ); ?>" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'خبر این هفته', 'baspar-elements' ); ?></a><?php endif; ?></p><?php endif; ?>
+					<?php if ( $set['attribution'] ) : ?><p class="prb-src"><?php echo esc_html( $set['attribution'] ); ?></p><?php endif; ?>
 				</footer>
 
 				<?php if ( 'yes' === ( $s['seo_show'] ?? '' ) && trim( wp_strip_all_tags( (string) $s['seo_text'] ) ) ) :
+					$seo      = $this->seo_html( $s['seo_text'], $b );
 					$collapse = 'yes' === ( $s['seo_collapse'] ?? '' );
 					$sid      = 'prb-seo-' . $this->get_id();
 					?>
 					<section class="prb-seo<?php echo $collapse ? ' is-collapsible' : ''; ?>" aria-label="<?php esc_attr_e( 'درباره قیمت پایه محصولات پتروشیمی', 'baspar-elements' ); ?>">
 						<?php if ( $collapse ) : ?><input type="checkbox" id="<?php echo esc_attr( $sid ); ?>" class="prb-seo-t" hidden><?php endif; ?>
-						<div class="prb-seo-body"><?php echo $this->seo_html( $s['seo_text'], $b ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post in seo_html(). ?></div>
+						<div class="prb-seo-body"><?php echo $seo; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post in seo_html(). ?></div>
 						<?php if ( $collapse ) : ?><label for="<?php echo esc_attr( $sid ); ?>" class="prb-seo-more"><span class="o"><?php esc_html_e( 'ادامه مطلب', 'baspar-elements' ); ?></span><span class="c"><?php esc_html_e( 'بستن', 'baspar-elements' ); ?></span><?php echo icon_svg( 'arrow-down', 16 ); // phpcs:ignore ?></label><?php endif; ?>
 					</section>
+					<?php $this->faq_schema( $seo ); ?>
 				<?php endif; ?>
 
 				<div class="prb-tray" data-prb-tray hidden>
@@ -441,26 +436,51 @@ class Baspar_Price_Board extends Baspar_Widget_Base {
 			'variableMeasured'   => 'قیمت پایه (ریال بر کیلوگرم)',
 			'keywords'           => array_values( array_map( static function ( $g ) { return $g['name']; }, $b['groups'] ) ),
 		);
-		if ( $b['week']['url'] ) {
-			$data['isBasedOn'] = $b['week']['url'];
-		}
 		// Terms of use: the setting, else the note at the bottom of this page.
 		$license = ! empty( $s['license_url']['url'] ) ? $s['license_url']['url'] : ( ! empty( $s['terms_text'] ) ? get_permalink() . '#prb-terms' : '' );
 		if ( $license ) {
 			$data['license'] = esc_url_raw( $license );
 		}
 		$data['isAccessibleForFree'] = true;
-		// The official weekly file as a downloadable distribution.
-		if ( $b['week']['pdf'] ) {
-			$data['distribution'] = array(
-				array(
-					'@type'          => 'DataDownload',
-					'name'           => 'فایل رسمی قیمت پایه — ' . $b['week']['date'],
-					'encodingFormat' => 'application/pdf',
-					'contentUrl'     => esc_url_raw( $b['week']['pdf'] ),
-				),
-			);
-		}
 		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
+	}
+
+	/**
+	 * FAQPage structured data from the text on the page: every H3 after the
+	 * H2 «سؤالات متداول» is a question, the text up to the next heading its
+	 * answer (word for word).
+	 *
+	 * @param string $html Rendered SEO text.
+	 */
+	private function faq_schema( $html ) {
+		if ( ! preg_match( '#<h2[^>]*>\s*(?:سؤالات|سوالات|پرسش‌های)\s*متداول\s*</h2>(.*?)(?=<h2|$)#su', (string) $html, $m ) ) {
+			return;
+		}
+		$text = static function ( $h ) {
+			$t = html_entity_decode( wp_strip_all_tags( preg_replace( '#</(p|li|div)>#i', '$0 ', $h ) ), ENT_QUOTES, 'UTF-8' );
+			return trim( preg_replace( '/\s+/u', ' ', $t ) );
+		};
+		preg_match_all( '#<h3[^>]*>(.*?)</h3>(.*?)(?=<h3|$)#su', $m[1], $qa, PREG_SET_ORDER );
+		$items = array();
+		foreach ( $qa as $x ) {
+			$q = $text( $x[1] );
+			$a = $text( $x[2] );
+			if ( '' !== $q && '' !== $a ) {
+				$items[] = array(
+					'@type'          => 'Question',
+					'name'           => $q,
+					'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ),
+				);
+			}
+		}
+		if ( ! $items ) {
+			return;
+		}
+		$data = array(
+			'@context'   => 'https://schema.org',
+			'@type'      => 'FAQPage',
+			'mainEntity' => $items,
+		);
+		echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG ) . '</script>';
 	}
 }

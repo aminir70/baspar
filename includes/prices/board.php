@@ -150,6 +150,20 @@ function board( $week_id = 0 ) {
 }
 
 /**
+ * Board for public output (page JSON, REST): without the source's addresses
+ * and name. The database and the admin keep them.
+ *
+ * @param array|null $b Board.
+ * @return array|null
+ */
+function public_board( $b ) {
+	if ( is_array( $b ) && isset( $b['week'] ) ) {
+		unset( $b['week']['url'], $b['week']['pdf'], $b['week']['source'] );
+	}
+	return $b;
+}
+
+/**
  * Price inquiry contacts: setting, else the default sales experts.
  *
  * @return array{wa:string,bale:string,tel:string}
@@ -198,7 +212,7 @@ add_action(
 					if ( ! $b ) {
 						return new \WP_Error( 'baspar_prices_empty', 'No prices yet.', array( 'status' => 404 ) );
 					}
-					$res = rest_ensure_response( $b );
+					$res = rest_ensure_response( public_board( $b ) );
 					$res->header( 'Cache-Control', 'public, max-age=1800' );
 					return $res;
 				},
