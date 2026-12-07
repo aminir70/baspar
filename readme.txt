@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, rtl, persian
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.12.4
+Stable tag: 1.12.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,10 @@ Requires Elementor. WooCommerce is required only for the product/category widget
    Templates → Saved Templates → Import Templates.
 
 == Changelog ==
+
+= 1.12.5 =
+* Fix: home hero — the underline under the rotating word was thick (0.12em) and covered the letters. It is now 2–3px, drawn behind the text, and as wide as the word on show (it follows each word).
+* Fix: WP Rocket «Load JavaScript deferred» no longer defers WordPress core scripts (/wp-includes/js/dist/). Deferring private-apis but not api-fetch caused two console errors on every page.
 
 = 1.12.4 =
 * Price page: new default text under the table (H2/H3 sections, polymer list with links, 11 FAQs), filled from each week's data; the «biggest increase» sentence shows only when a group rose. FAQPage structured data is built from the same text. The text lives in includes/prices/seo-default.php; a text saved in the widget still overrides it.

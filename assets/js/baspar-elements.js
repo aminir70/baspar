@@ -631,12 +631,25 @@
 	// first, so the loop snaps back invisibly.
 	function initRotator( root ) {
 		( root || document ).querySelectorAll( '.baspar-scope .h2v-rot-in' ).forEach( function ( col ) {
-			if ( col.dataset.rotInit || reduceMotion ) {
+			if ( col.dataset.rotInit ) {
 				return;
 			}
 			col.dataset.rotInit = '1';
+			var box = col.parentNode;
+			// Underline as wide as the word on show (measured after paint and
+			// after the webfont loads, so no forced layout at start-up).
+			var fit = function ( i ) {
+				var w = col.children[ i ] ? col.children[ i ].offsetWidth : 0;
+				if ( w ) {
+					box.style.setProperty( '--w', w + 'px' );
+				}
+			};
+			afterPaint( function () { fit( 0 ); } );
+			if ( document.fonts && document.fonts.ready ) {
+				document.fonts.ready.then( function () { fit( 0 ); } );
+			}
 			var n = col.children.length - 1;
-			if ( n < 2 ) {
+			if ( n < 2 || reduceMotion ) {
 				return;
 			}
 			var k = 0;
@@ -647,6 +660,7 @@
 				k++;
 				col.style.transition = '';
 				col.style.setProperty( '--k', k );
+				fit( k );
 				if ( k === n ) {
 					setTimeout( function () {
 						col.style.transition = 'none';

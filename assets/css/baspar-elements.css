@@ -4309,10 +4309,11 @@ html.baspar-motion .baspar-scope .is-in [data-anim],html.baspar-motion .baspar-s
 .baspar-scope .h2v-title{margin:22px 0 0;color:#fff;font-size:clamp(32px,4.9vw,60px);font-weight:900;line-height:1.28;letter-spacing:-.015em}
 .baspar-scope .h2v-title > span{display:block}
 .baspar-scope .h2v-l2{background:linear-gradient(90deg,#FDE68A,#F9A8D4 45%,#C4B5FD 80%,#FDE68A);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:bspr-hmShift 9s linear infinite;padding-bottom:.06em}
-.baspar-scope .h2v-rot{display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;position:relative;margin-inline-start:.15em}
-.baspar-scope .h2v-rot::after{content:"";position:absolute;inset-inline:0;bottom:.08em;height:.12em;border-radius:4px;background:linear-gradient(90deg,#A78BFA,#F472B6);opacity:.9}
+.baspar-scope .h2v-rot{display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;position:relative;isolation:isolate;margin-inline-start:.15em}
+/* Thin underline behind the letters (descenders pass over it), as wide as the word on show (--w, set by the script). */
+.baspar-scope .h2v-rot::after{content:"";position:absolute;inset-inline-start:0;bottom:.02em;z-index:-1;width:var(--w,0);height:clamp(2px,.05em,3px);border-radius:3px;background:linear-gradient(90deg,#A78BFA,#F472B6);opacity:.8;transition:width .5s cubic-bezier(.7,0,.2,1)}
 .baspar-scope .h2v-rot-in{display:flex;flex-direction:column;transform:translateY(calc(var(--k,0) * -1.3em));transition:transform .7s cubic-bezier(.7,0,.2,1)}
-.baspar-scope .h2v-rot-in > span{display:block;height:1.3em;line-height:1.3em;white-space:nowrap;color:#DDD6FE}
+.baspar-scope .h2v-rot-in > span{display:block;width:max-content;height:1.3em;line-height:1.3em;white-space:nowrap;color:#DDD6FE}
 .baspar-scope .h2v-sub{margin:20px 0 0;max-width:560px;font-size:clamp(15px,1.3vw,17px);line-height:2.05;color:rgba(237,233,254,.78)}
 .baspar-scope .h2v-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .baspar-scope .h2v-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border-radius:16px;font-size:15.5px;font-weight:800;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background-color .3s,border-color .3s}

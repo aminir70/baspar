@@ -215,6 +215,10 @@ final class Plugin {
 		add_filter( 'rocket_exclude_js', array( $this, 'rocket_exclude_assets' ) );
 		add_filter( 'rocket_exclude_css', array( $this, 'rocket_exclude_assets' ) );
 		add_filter( 'rocket_delay_js_exclusions', array( $this, 'rocket_exclude_delay' ) );
+		// WP Rocket "Load JavaScript deferred": keep WordPress core packages
+		// (wp-includes/js/dist) in order. Deferring private-apis but not
+		// api-fetch broke wp.apiFetch on every page (console errors).
+		add_filter( 'rocket_exclude_defer_js', array( $this, 'rocket_exclude_defer' ) );
 		// WP Rocket "Remove unused CSS": keep the script-driven states.
 		add_filter( 'rocket_rucss_safelist', '\BasparElements\rocket_rucss_safelist' );
 	}
@@ -230,6 +234,18 @@ final class Plugin {
 		$list[] = '/wp-content/plugins/baspar-elements/assets/(.*)';
 		// The per-page stylesheet is already minified and versioned by name.
 		$list[] = '/wp-content/uploads/baspar-elements/(.*)';
+		return $list;
+	}
+
+	/**
+	 * WP Rocket defer-JS exclusions (path patterns).
+	 *
+	 * @param array $list Patterns.
+	 * @return array
+	 */
+	public function rocket_exclude_defer( $list ) {
+		$list   = (array) $list;
+		$list[] = '/wp-includes/js/dist/(.*)';
 		return $list;
 	}
 
