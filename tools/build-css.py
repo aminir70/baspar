@@ -35,7 +35,7 @@ BUNDLES = ['core', 'home', 'product', 'blog', 'side', 'shop', 'pages', 'prices']
 WIDGET_BUNDLE = {
     'core': ['topbar', 'header', 'footer', 'float-whatsapp'],
     'home': ['hero', 'categories', 'trust', 'products', 'product-tabs', 'promo', 'brands', 'about-box',
-             'blog-posts', 'featured-line', 'hero-v2', 'cat-tiles', 'image-banners', 'cta-strip',
+             'blog-posts', 'featured-line', 'hero-v2', 'home-search', 'cat-tiles', 'image-banners', 'cta-strip',
              'product-rail', 'about-v2', 'home-blog'],
     'product': ['product-gallery', 'product-info', 'product-description', 'product-reviews', 'pd-hero',
                 'pd-anchors', 'pd-features', 'pd-specs', 'pd-description', 'pd-reviews', 'pd-related',
@@ -58,6 +58,7 @@ INCLUDE_BUNDLE = {
     'assets/js/prices.js': {'prices'},  # Builds the price board's rows, modals and tray.
     'includes/prices/board.php': {'side'},  # Sidebar price banner markup.
     'includes/catalog.php': {'home'},  # Product cards for «مشاهده بیشتر» (products widget).
+    'assets/js/search.js': {'home'},  # Builds the home search results.
 }
 # Classes the script only reads or toggles; counted only when nothing else
 # prints the class (e.g. the lightbox the script builds).

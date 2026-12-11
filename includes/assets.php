@@ -102,6 +102,7 @@ function register_assets() {
 	wp_register_script( 'baspar-elements', $base . ( $dbg ? 'js/baspar-elements.js' : 'js/dist/baspar-elements.min.js' ), array(), $v, $script_args );
 	// Price board (only pages with that widget).
 	wp_register_script( 'baspar-prices', $base . ( $dbg ? 'js/prices.js' : 'js/dist/prices.min.js' ), array(), $v, $script_args );
+	wp_register_script( 'baspar-search', $base . ( $dbg ? 'js/search.js' : 'js/dist/search.min.js' ), array(), $v, $script_args );
 }
 
 /**

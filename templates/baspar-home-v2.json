@@ -63,6 +63,53 @@
    "isInner": false
   },
   {
+   "id": "5ea6c11",
+   "elType": "section",
+   "settings": {
+    "layout": "full_width",
+    "gap": "no",
+    "padding": {
+     "unit": "px",
+     "top": "0",
+     "right": "0",
+     "bottom": "0",
+     "left": "0",
+     "isLinked": true
+    },
+    "margin": {
+     "unit": "px",
+     "top": "0",
+     "right": 0,
+     "bottom": "0",
+     "left": 0,
+     "isLinked": true
+    }
+   },
+   "elements": [
+    {
+     "id": "5ea6c12",
+     "elType": "column",
+     "settings": {
+      "_column_size": 100,
+      "_inline_size": null
+     },
+     "elements": [
+      {
+       "id": "5ea6c13",
+       "elType": "widget",
+       "settings": {
+        "overlap": "yes"
+       },
+       "elements": [],
+       "widgetType": "baspar-home-search"
+      }
+     ],
+     "isInner": false
+    }
+   ],
+   "isInner": false
+  },
+  {
    "id": "a833b78",
    "elType": "section",
    "settings": {

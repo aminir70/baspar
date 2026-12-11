@@ -129,6 +129,7 @@ final class Plugin {
 		'pd-bottom-text',
 		// Home page v2 (1.8.0) — Hello Elementor ready, motion-rich.
 		'hero-v2',
+		'home-search',
 		'cat-tiles',
 		'image-banners',
 		'cta-strip',
@@ -180,6 +181,8 @@ final class Plugin {
 		require_once BASPAR_ELEMENTS_PATH . 'includes/images.php';
 		// Product lists: one URL per category + «مشاهده بیشتر» (1.11.0).
 		require_once BASPAR_ELEMENTS_PATH . 'includes/catalog.php';
+		// Home search box index (1.13.0).
+		require_once BASPAR_ELEMENTS_PATH . 'includes/search.php';
 		// Petrochemical base prices (storage, importer, admin, REST).
 		require_once BASPAR_ELEMENTS_PATH . 'includes/prices/data.php';
 		require_once BASPAR_ELEMENTS_PATH . 'includes/prices/import.php';

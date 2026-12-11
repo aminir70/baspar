@@ -4,7 +4,7 @@ Tags: elementor, woocommerce, widgets, rtl, persian
 Requires at least: 5.8
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.12.5
+Stable tag: 1.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,12 @@ Requires Elementor. WooCommerce is required only for the product/category widget
    Templates → Saved Templates → Import Templates.
 
 == Changelog ==
+
+= 1.13.0 =
+* New widget «بسپار — جستجوی پیشرفته (صفحه اصلی)»: instant results while typing for products (image, category, stock, WhatsApp «استعلام»), categories and articles, from a small cached index (/wp-json/baspar/v1/search-index, rebuilt when content changes).
+* Matching tolerates Arabic/Persian letters, half-spaces and Persian digits, finds codes without spaces or dashes (EP-828 = ep828), forgives one typo, searches tags/brands/attributes, and understands Persian typed on an English keyboard.
+* Category scope, recent and popular searches, quick category links, voice search (where the browser supports it), keyboard navigation with «/» or Ctrl+K, highlight of matches, and a help block with a WhatsApp supply request when nothing is found. Without JavaScript it is a normal WooCommerce product search.
+* Option to sit the card over the bottom edge of the hero. Added to the home template right under the hero.
 
 = 1.12.5 =
 * Fix: home hero — the underline under the rotating word was thick (0.12em) and covered the letters. It is now 2–3px, drawn behind the text, and as wide as the word on show (it follows each word).

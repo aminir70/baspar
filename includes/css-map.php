@@ -48,6 +48,7 @@ return array(
 	'hero-pillar' => 'pages',
 	'hero-v2' => 'home',
 	'home-blog' => 'home',
+	'home-search' => 'home',
 	'hours-banner' => 'pages',
 	'image-banners' => 'home',
 	'import-process' => 'pages',
